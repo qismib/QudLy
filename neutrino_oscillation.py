@@ -126,8 +126,8 @@ for t in angles:
 
 
 
-thetas, points, proba=get_points(results, 6)
-lis=np.array(results[6][1][14].res)
+thetas, points, proba=get_points(results, 4)
+lis=np.array(results[4][1][14].res)
 print(proba)
 
 for i in range(24):
@@ -182,7 +182,7 @@ fig, ax = plt.subplots(figsize=(10, 5))
 fig.gca().set_axisbelow(True)
 ax.grid(True, color="#e3e3e3f2")
 ax.set(xlabel='Theta(rad)', ylabel='Final state',
-       title='Probabilities of the final state in depandance of the angle: Initial state |20>')
+       title='Probabilities of the final state in depandance of the angle: Initial state |11>')
 fig.tight_layout()
 graph = ax.scatter(thetas, points, c=proba, s=150, cmap='YlGnBu', vmin=0, vmax=1)
 plt.xticks(angles, labels)
@@ -193,7 +193,7 @@ for x, y, prob in zip(thetas, points , proba):
     plt.annotate(prob, (x, y), xytext=(-7, -15),
                  textcoords='offset points', fontsize=6)
 
-
+plt.savefig('filenameth.png', format='png', dpi=600, transparent=True)
 plt.show()
 
 
